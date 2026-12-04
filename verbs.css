@@ -1,14 +1,13 @@
 .verb-groups {
-  display: grid;
-  gap: 12px;
   margin: 24px 0;
+  align-items: start;
 }
-.verb-group > summary {
+.verb-group details { margin-bottom: 14px; }
+.verb-group summary {
   cursor: pointer;
   color: var(--purple);
   line-height: 1.7;
 }
-.verb-group > summary .badge { margin-left: 6px; }
 .verb-group dl { margin: 16px 0; }
 .verb-group dl > div {
   display: grid;
@@ -19,7 +18,6 @@
 }
 .verb-group dt { font-weight: 700; }
 .verb-group dd { margin: 0; color: var(--muted); }
-.verb-final .btn { margin-top: 12px; }
 
 @media (max-width: 800px) and (min-width: 641px) {
   .nav { gap: 3px; }

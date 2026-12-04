@@ -34,17 +34,24 @@ function initVerbs(words) {
 }
 
 function verbsPage() {
-  return `<h1 class="page-title">Verbs by meaning</h1>
-    <p class="sub">Study ${verbWords.length} verbs in ${verbGroups.length} groups, then quiz yourself. This is separate from the 10-day plan.</p>
-    <div class="verb-groups">${verbGroups.map((group,index) => `<details class="panel verb-group">
-      <summary><strong>${E(group.title)}</strong> <span class="badge">${group.words.length} verbs</span></summary>
-      <dl>${group.words.map(word => `<div><dt>${E(word.word)}</dt><dd>${word.senses.map(sense => E(sense.definition)).join('; ')}</dd></div>`).join('')}</dl>
-      <button class="btn" data-verb-quiz="${index}">Take this quiz</button>
-    </details>`).join('')}</div>
-    <section class="panel verb-final">
-      <h2>All-verbs quiz</h2>
-      <p class="sub">One question per verb · ${verbWords.length} questions total.</p>
-      <button class="btn" data-verb-quiz="all">Start all-verbs quiz</button>
+  return `<h1 class="page-title">Verbs by meaning</h1>${verbCards()}`;
+}
+
+function verbCards() {
+  return `<p class="sub">Study ${verbWords.length} verbs in ${verbGroups.length} groups, then quiz yourself. This is separate from the 10-day plan.</p>
+    <div class="batch-grid verb-groups">${verbGroups.map((group,index) => `<article class="batch verb-group">
+      <div class="card-top"><span class="eyebrow">${group.words.length} VERBS</span></div>
+      <h3>${E(group.title)}</h3>
+      <p>${group.words.slice(0,3).map(word => E(word.word)).join(' · ')}…</p>
+      <details>
+        <summary>See all ${group.words.length} verbs</summary>
+        <dl>${group.words.map(word => `<div><dt>${E(word.word)}</dt><dd>${word.senses.map(sense => E(sense.definition)).join('; ')}</dd></div>`).join('')}</dl>
+      </details>
+      <div class="batch-actions"><button class="btn secondary" data-verb-quiz="${index}" aria-label="Take the quiz for ${E(group.title)}">Take quiz</button></div>
+    </article>`).join('')}</div>
+    <section class="panel review-hero">
+      <div><h2>All-verbs quiz</h2><p>One question per verb · ${verbWords.length} questions total.</p></div>
+      <button class="btn green" data-verb-quiz="all">Start all-verbs quiz</button>
     </section>`;
 }
 
